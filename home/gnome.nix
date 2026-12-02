@@ -14,6 +14,8 @@ in
   home.packages = with pkgs; [
     morewaita-icon-theme
     gnome-tweaks
+    file-roller
+    unrar
   ];
 
   home.pointerCursor = cursor // {
@@ -27,7 +29,16 @@ in
     extensions = with pkgs.gnomeExtensions; [
       { package = appindicator; }
       { package = paperwm; }
+      { package = clipboard-history; }
     ];
+  };
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "application/vnd.rar" = "org.gnome.FileRoller.desktop";
+      "application/x-rar" = "org.gnome.FileRoller.desktop";
+    };
   };
 
   # Nautilus' wrapper only bundles basic GStreamer plugins; point every GNOME app
