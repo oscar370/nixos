@@ -44,12 +44,10 @@ in
         "flakes"
       ];
       use-xdg-base-directories = true;
+      auto-optimise-store = false;
     };
 
-    optimise = {
-      automatic = true;
-      dates = [ "weekly" ];
-    };
+    optimise.automatic = false;
   };
 
   # Locale
@@ -74,7 +72,7 @@ in
     extraGroups = [
       "networkmanager"
       "wheel"
-      "docker"
+      "podman"
       "camera"
     ];
   };
@@ -102,6 +100,24 @@ in
     appimage = {
       enable = true;
       binfmt = true;
+
+      package = pkgs.appimage-run.override {
+        extraPkgs =
+          pkgs: with pkgs; [
+            libpng
+            libpulseaudio
+            xorg.libxkbfile
+            libxkbcommon
+            libglvnd
+            xorg.xcbutilcursor
+            xorg.xcbutilimage
+            xorg.xcbutilkeysyms
+            xorg.xcbutilrenderutil
+            xorg.xcbutilwm
+            nss
+            alsa-lib
+          ];
+      };
     };
 
     steam = {
@@ -159,6 +175,16 @@ in
   };
 
   security.rtkit.enable = true;
-  virtualisation.docker.enable = true;
+
+  virtualisation = {
+    podman = {
+      enable = true;
+      dockerCompat = true; # Creates a symlink from docker to podman
+      defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
+    };
+
+    containers.registries.search = [ "docker.io" ];
+  };
+
   system.stateVersion = "26.05";
 }
