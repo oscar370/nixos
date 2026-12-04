@@ -106,14 +106,14 @@ in
           pkgs: with pkgs; [
             libpng
             libpulseaudio
-            xorg.libxkbfile
+            libxkbfile
             libxkbcommon
             libglvnd
-            xorg.xcbutilcursor
-            xorg.xcbutilimage
-            xorg.xcbutilkeysyms
-            xorg.xcbutilrenderutil
-            xorg.xcbutilwm
+            libxcb-cursor
+            libxcb-image
+            libxcb-keysyms
+            libxcb-render-util
+            libxcb-wm
             nss
             alsa-lib
           ];
