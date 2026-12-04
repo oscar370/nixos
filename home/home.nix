@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  reel,
   ...
 }:
 {
@@ -18,8 +17,6 @@
       spotify
       rapidraw
       mission-center
-
-      (callPackage "${reel}/package.nix" { })
     ];
 
     # Home Manager always links ~/.mozilla/native-messaging-hosts (with a .keep file),

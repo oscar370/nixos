@@ -10,11 +10,6 @@
     };
 
     catppuccin.url = "github:catppuccin/nix/release-26.05";
-
-    reel = {
-      url = "github:oscar370/reel";
-      flake = false;
-    };
   };
 
   outputs =
@@ -22,7 +17,6 @@
       nixpkgs,
       home-manager,
       catppuccin,
-      reel,
       ...
     }:
     let
@@ -43,7 +37,6 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "backup";
-              extraSpecialArgs = { inherit reel; };
               sharedModules = [
                 catppuccin.homeModules.catppuccin
                 ({ osConfig, ... }: {
