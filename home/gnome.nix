@@ -9,6 +9,18 @@ let
     package = pkgs.bibata-cursors;
     size = 24;
   };
+
+  # nixpkgs still ships PaperWM 148 (GNOME ≤ 50) because extensions.gnome.org
+  # hasn't been updated; build v51.0.0 from GitHub until it is.
+  paperwm = pkgs.gnomeExtensions.paperwm.overrideAttrs {
+    version = "51.0.0";
+    src = pkgs.fetchFromGitHub {
+      owner = "paperwm";
+      repo = "PaperWM";
+      tag = "v51.0.0";
+      hash = "sha256-m01roFOC/iGHWlKer6X/Qn+MWDl6NJ1YG0KPz3IiqH4=";
+    };
+  };
 in
 {
   home.packages = with pkgs; [
