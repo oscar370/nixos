@@ -32,7 +32,7 @@ cd ~/.config/nixos
 Check out the [Config section](#config) to learn about the folder structure. At least review:
 
 - `flake.nix`: `username`.
-- `host/configuration.nix`: time zone, locale, keyboard layout and hostname.
+- `host/configuration.nix`: time zone, locale and keyboard layout.
 - `host/shutdown.nix`: daily power-off time (or remove its import).
 - `home/home.nix`: git identity and packages.
 - `home/xdg.nix`: user directory names.
