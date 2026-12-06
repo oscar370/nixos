@@ -56,10 +56,15 @@ in
     hostName = "nixos";
     networkmanager = {
       enable = true;
+      # Ignore the DNS announced by the ISP modem (it saturates and adds
+      # latency); use the nameservers below instead
       dns = "none";
       wifi.powersave = false;
     };
-    nameservers = [ "1.1.1.1" ];
+    nameservers = [
+      "1.1.1.1"
+      "1.0.0.1"
+    ];
   };
 
   # Users
