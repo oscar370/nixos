@@ -80,7 +80,6 @@ in
 
   # Programs
   programs = {
-    ssh.enableAskPassword = false;
     gphoto2.enable = true;
 
     nh = {
@@ -106,7 +105,6 @@ in
     xserver.xkb.layout = "es";
     lact.enable = true;
     languagetool.enable = true;
-    pulseaudio.enable = false;
 
     pipewire = {
       enable = true;
