@@ -73,7 +73,6 @@ in
     extraGroups = [
       "networkmanager"
       "wheel"
-      "podman"
       "camera"
     ];
   };
