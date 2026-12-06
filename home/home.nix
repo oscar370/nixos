@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   ...
 }:
 {
@@ -23,7 +24,12 @@
   };
 
   programs = {
-    bash.enable = true;
+    bash = {
+      enable = true;
+      initExtra = ''
+        eval "$(${lib.getExe pkgs.devenv} hook bash)"
+      '';
+    };
 
     git = {
       enable = true;
