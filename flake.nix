@@ -20,6 +20,9 @@
       username = "oscar";
     in
     {
+      # `nix fmt` formats every .nix file in the repository
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit username; };
 
