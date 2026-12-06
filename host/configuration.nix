@@ -39,9 +39,13 @@ in
         "flakes"
       ];
       use-xdg-base-directories = true;
-      auto-optimise-store = false;
+      auto-optimise-store = false; # See optimise.automatic below
     };
 
+    # WORKAROUND(https://github.com/NixOS/nixpkgs/issues/444543): store
+    # optimisation hardlinks Wine's identical winealsa.dll and winepulse.dll,
+    # and Wine then loads the wrong one. Both settings are already false by
+    # default; they are explicit so they don't get turned on by accident.
     optimise.automatic = false;
   };
 
@@ -131,7 +135,8 @@ in
   };
 
   # Home Manager
-  # Workaround: https://github.com/nix-community/home-manager/issues/10203
+  # WORKAROUND(https://github.com/nix-community/home-manager/issues/10203):
+  # remove once the issue is fixed
   systemd.services."home-manager-${username}".environment.GIO_USE_VFS = "local";
 
   system.stateVersion = "26.05";
