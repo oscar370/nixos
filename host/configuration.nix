@@ -63,6 +63,7 @@ in
       dns = "none";
       wifi.powersave = false;
     };
+    nameservers = [ "1.1.1.1" ];
   };
 
   # Users
@@ -79,14 +80,8 @@ in
 
   # Programs
   programs = {
-    nix-ld.enable = true;
     ssh.enableAskPassword = false;
     gphoto2.enable = true;
-
-    direnv = {
-      enable = true;
-      nix-direnv.enable = true;
-    };
 
     nh = {
       enable = true;
@@ -94,29 +89,6 @@ in
       clean = {
         enable = true;
         extraArgs = "--keep 3";
-      };
-    };
-
-    appimage = {
-      enable = true;
-      binfmt = true;
-
-      package = pkgs.appimage-run.override {
-        extraPkgs =
-          pkgs: with pkgs; [
-            libpng
-            libpulseaudio
-            libxkbfile
-            libxkbcommon
-            libglvnd
-            libxcb-cursor
-            libxcb-image
-            libxcb-keysyms
-            libxcb-render-util
-            libxcb-wm
-            nss
-            alsa-lib
-          ];
       };
     };
 
@@ -142,30 +114,6 @@ in
       alsa.support32Bit = true;
       pulse.enable = true;
     };
-
-    dnsmasq = {
-      enable = true;
-      settings = {
-        server = [
-          "1.1.1.1"
-          "8.8.8.8"
-        ];
-        bogus-priv = true;
-        domain-needed = true;
-        cache-size = 1000;
-      };
-    };
-  };
-
-  environment.systemPackages = with pkgs; [
-    distrobox
-  ];
-
-  # Catppuccin
-  catppuccin = {
-    enable = true;
-    flavor = "mocha";
-    accent = "lavender";
   };
 
   # Hardware
@@ -174,16 +122,14 @@ in
     amdgpu.overdrive.enable = true; # required by LACT
   };
 
+  # Workaround: https://github.com/nix-community/home-manager/issues/10203
+  systemd.services."home-manager-${username}".environment.GIO_USE_VFS = "local";
+
   security.rtkit.enable = true;
 
-  virtualisation = {
-    podman = {
-      enable = true;
-      dockerCompat = true; # Creates a symlink from docker to podman
-      defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
-    };
-
-    containers.registries.search = [ "docker.io" ];
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
   };
 
   system.stateVersion = "26.05";
