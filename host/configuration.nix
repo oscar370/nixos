@@ -2,6 +2,7 @@
   config,
   pkgs,
   username,
+  hostName,
   ...
 }:
 let
@@ -66,11 +67,9 @@ in
 
   # Networking
   networking = {
-    hostName = "nixos";
+    inherit hostName;
     networkmanager = {
       enable = true;
-      # Ignore the DNS announced by the ISP modem (it saturates and adds
-      # latency); use the nameservers below instead
       dns = "none";
       wifi.powersave = false;
     };

@@ -18,17 +18,17 @@
     }:
     let
       username = "oscar";
+      hostName = "nixos";
     in
     {
-      # `nix fmt` formats every .nix file in the repository
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
 
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit username; };
+      nixosConfigurations.${hostName} = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit username hostName; };
 
         modules = [
           ./host/configuration.nix
-          ./desktop/gnome # Swap this line to change the desktop
+          ./desktop/gnome
 
           home-manager.nixosModules.home-manager
           {
