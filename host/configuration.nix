@@ -25,11 +25,6 @@ in
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
-
-    # Keep the HDA codec awake (avoids pops when audio starts)
-    extraModprobeConfig = ''
-      options snd_hda_intel power_save=0 power_save_controller=N
-    '';
   };
 
   zramSwap.enable = true;
@@ -50,9 +45,10 @@ in
     optimise.automatic = false;
   };
 
-  # Locale
+  # Locale and keyboard
   time.timeZone = "America/Mexico_City";
   i18n.defaultLocale = "es_MX.UTF-8";
+  services.xserver.xkb.layout = "es";
   console.useXkbConfig = true;
 
   # Networking
@@ -77,57 +73,61 @@ in
     ];
   };
 
-  # Programs
-  programs = {
-    gphoto2.enable = true;
-
-    nh = {
-      enable = true;
-      flake = "/home/${username}/.config/nixos";
-      clean = {
-        enable = true;
-        extraArgs = "--keep 3";
-      };
-    };
-
-    steam = {
-      enable = true;
-      protontricks.enable = true;
-      package = pkgs.steam.override {
-        extraEnv.HOME = steamHome;
-      };
-    };
-  };
-
-  # Services
-  services = {
-    xserver.xkb.layout = "es";
-    lact.enable = true;
-    languagetool.enable = true;
-
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-    };
-  };
-
-  # Hardware
-  hardware = {
-    bluetooth.enable = true;
-    amdgpu.overdrive.enable = true; # required by LACT
-  };
-
-  # Workaround: https://github.com/nix-community/home-manager/issues/10203
-  systemd.services."home-manager-${username}".environment.GIO_USE_VFS = "local";
-
+  # Audio
   security.rtkit.enable = true;
 
+  services.pipewire = {
+    enable = true;
+    alsa = {
+      enable = true;
+      support32Bit = true;
+    };
+    pulse.enable = true;
+  };
+
+  # Keep the HDA codec awake (avoids pops when audio starts)
+  boot.extraModprobeConfig = ''
+    options snd_hda_intel power_save=0 power_save_controller=N
+  '';
+
+  # GPU
+  services.lact.enable = true;
+  hardware.amdgpu.overdrive.enable = true; # Required by LACT
+
+  # Peripherals
+  hardware.bluetooth.enable = true;
+  programs.gphoto2.enable = true;
+
+  # Gaming
+  programs.steam = {
+    enable = true;
+    protontricks.enable = true;
+    package = pkgs.steam.override {
+      extraEnv.HOME = steamHome;
+    };
+  };
+
+  # Containers
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;
   };
+
+  # Tools
+  services.languagetool.enable = true;
+
+  programs.nh = {
+    enable = true;
+    flake = "/home/${username}/.config/nixos";
+    clean = {
+      enable = true;
+      extraArgs = "--keep 3";
+    };
+  };
+
+  # Home Manager
+  # Workaround: https://github.com/nix-community/home-manager/issues/10203
+  systemd.services."home-manager-${username}".environment.GIO_USE_VFS = "local";
 
   system.stateVersion = "26.05";
 }
