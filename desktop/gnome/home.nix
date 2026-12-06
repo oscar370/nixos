@@ -53,12 +53,6 @@ in
     };
   };
 
-  # Nautilus' wrapper only bundles basic GStreamer plugins; point every GNOME app
-  # at the system ones so the audio/video properties can read MP4 (H.264/AAC)
-  systemd.user.sessionVariables = {
-    GST_PLUGIN_SYSTEM_PATH_1_0 = "/run/current-system/sw/lib/gstreamer-1.0";
-  };
-
   dconf.settings = {
     # Appearance
     "org/gnome/desktop/interface" = {

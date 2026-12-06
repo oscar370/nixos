@@ -8,14 +8,20 @@
   };
 
   environment = {
-    # Codecs for Nautilus properties and GNOME media apps (H.264/H.265, AAC…)
     systemPackages = with pkgs; [
+      # Codecs for Nautilus properties and GNOME media apps (H.264/H.265, AAC…)
       gst_all_1.gst-plugins-good
       gst_all_1.gst-plugins-bad
       gst_all_1.gst-plugins-ugly
       gst_all_1.gst-libav
+
+      # Video thumbnails in Nautilus
       ffmpegthumbnailer
     ];
+
+    # Nautilus' wrapper only bundles basic GStreamer plugins; point every GNOME
+    # app at the system ones so the audio/video properties can read MP4
+    sessionVariables.GST_PLUGIN_SYSTEM_PATH_1_0 = "/run/current-system/sw/lib/gstreamer-1.0";
 
     gnome.excludePackages = with pkgs; [
       baobab
