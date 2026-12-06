@@ -28,7 +28,7 @@
 
         modules = [
           ./host/configuration.nix
-          ./host/gnome.nix # Desktop (system)
+          ./desktop/gnome # Swap this line to change the desktop
 
           home-manager.nixosModules.home-manager
           {
@@ -36,10 +36,7 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "backup";
-              users.${username}.imports = [
-                ./home/home.nix
-                ./home/gnome.nix # Desktop (user)
-              ];
+              users.${username}.imports = [ ./home/home.nix ];
             };
           }
         ];

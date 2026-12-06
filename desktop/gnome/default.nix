@@ -1,5 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, username, ... }:
 {
+  home-manager.users.${username}.imports = [ ./home.nix ];
+
   services = {
     displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;
