@@ -6,22 +6,22 @@
 {
   imports = [ ./xdg.nix ];
 
-  home = {
-    packages = with pkgs; [
-      nixd
-      nixfmt
-      devenv
-      xdg-ninja
-      vscodium
+  home.packages = with pkgs; [
+    # Development
+    nixd
+    nixfmt
+    devenv
+    xdg-ninja
+    vscodium
 
-      obsidian
-      spotifast
-      rapidraw
-      mission-center
-      firefox
-      distrobox
-    ];
-  };
+    # Apps
+    obsidian
+    spotifast
+    rapidraw
+    mission-center
+    firefox
+    distrobox
+  ];
 
   programs = {
     bash = {
@@ -45,9 +45,7 @@
     };
   };
 
-  services = {
-    syncthing.enable = true;
-  };
+  services.syncthing.enable = true;
 
   home.stateVersion = "26.05";
 }
