@@ -1,8 +1,17 @@
-{ pkgs, username, ... }:
+{
+  config,
+  pkgs,
+  username,
+  ...
+}:
 let
+  homeDirectory = config.users.users.${username}.home;
+  inherit (config.home-manager.users.${username}.xdg) dataHome;
+
   # Steam hardcodes dotfiles in $HOME (~/.steam, ~/.steampid, ~/.steampath…):
-  # give it a HOME of its own so the real one stays clean
-  steamHome = "/home/${username}/.local/share/steam-home";
+  # give it a HOME of its own so the real one stays clean.
+  # The directory is created in home/xdg.nix
+  steamHome = "${dataHome}/steam-home";
 in
 {
   imports = [
@@ -127,7 +136,7 @@ in
 
   programs.nh = {
     enable = true;
-    flake = "/home/${username}/.config/nixos";
+    flake = "${homeDirectory}/.config/nixos";
     clean = {
       enable = true;
       extraArgs = "--keep 3";

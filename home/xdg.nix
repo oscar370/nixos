@@ -58,10 +58,10 @@ in
     shellAliases.adb = ''HOME="${dataHome}/android" adb'';
   };
 
-  # Directories the programs above expect but don't create themselves
+  # Directories that are expected to exist but no program creates
   systemd.user.tmpfiles.rules = [
-    "d ${stateHome}/bash - - - -"
-    "d ${dataHome}/steam-home 0700 - - -"
+    "d ${stateHome}/bash - - - -" # programs.bash.historyFile above
+    "d ${dataHome}/steam-home 0700 - - -" # steamHome in host/configuration.nix
   ];
 
   # Proton-GE from nixpkgs, visible to Steam and to launchers that scan compatibilitytools.d
