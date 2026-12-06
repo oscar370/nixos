@@ -52,10 +52,16 @@ in
   home.sessionVariables = xdgVariables;
   systemd.user.sessionVariables = xdgVariables;
 
-  programs.bash = {
-    historyFile = "${stateHome}/bash/history";
-    # adb ignores ANDROID_USER_HOME for its keys
-    shellAliases.adb = ''HOME="${dataHome}/android" adb'';
+  programs = {
+    bash = {
+      historyFile = "${stateHome}/bash/history";
+      # adb ignores ANDROID_USER_HOME for its keys
+      shellAliases.adb = ''HOME="${dataHome}/android" adb'';
+    };
+
+    # Containers get their own HOME (<prefix>/<container name>) instead of
+    # sharing the real one; `distrobox create --home` still overrides it
+    distrobox.settings.container_home_prefix = "${dataHome}/distrobox/homes";
   };
 
   # Directories that are expected to exist but no program creates

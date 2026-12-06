@@ -20,7 +20,6 @@
     rapidraw
     mission-center
     firefox
-    distrobox
   ];
 
   programs = {
@@ -30,6 +29,8 @@
         eval "$(${lib.getExe pkgs.devenv} hook bash)"
       '';
     };
+
+    distrobox.enable = true;
 
     git = {
       enable = true;
