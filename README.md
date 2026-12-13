@@ -83,6 +83,10 @@ The configuration is split into a desktop-independent core and a desktop layer, 
 - `default.nix`: NixOS module (display manager, desktop, excluded apps…). It also imports `home.nix` into Home Manager.
 - `home.nix`: Home Manager module (dconf settings, extensions, theme…).
 
+### Easy Anti-Cheat (`eac/`)
+
+Optional module for Easy Anti-Cheat Linux v2 (signed boot chain, Universal Blue's kernel, Heroic). Enabled by the `./eac` line in `flake.nix`; read [`eac/README.md`](eac/README.md) before enabling it, since it needs one-time firmware steps.
+
 ### Conventions
 
 - Formatted with `nix fmt` (nixfmt).
