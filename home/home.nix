@@ -7,19 +7,10 @@
   imports = [ ./xdg.nix ];
 
   home.packages = with pkgs; [
-    # Development
     nixd
     nixfmt
     devenv
     xdg-ninja
-    vscodium
-
-    # Apps
-    obsidian
-    spotifast
-    rapidraw
-    mission-center
-    firefox
   ];
 
   programs = {
