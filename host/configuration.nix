@@ -7,12 +7,6 @@
 }:
 let
   homeDirectory = config.users.users.${username}.home;
-  inherit (config.home-manager.users.${username}.xdg) dataHome;
-
-  # Steam hardcodes dotfiles in $HOME (~/.steam, ~/.steampid, ~/.steampath…):
-  # give it a HOME of its own so the real one stays clean.
-  # The directory is created in home/xdg.nix
-  steamHome = "${dataHome}/steam-home";
 in
 {
   imports = [
@@ -114,15 +108,6 @@ in
   # Peripherals
   hardware.bluetooth.enable = true;
   programs.gphoto2.enable = true;
-
-  # Gaming
-  programs.steam = {
-    enable = true;
-    protontricks.enable = true;
-    package = pkgs.steam.override {
-      extraEnv.HOME = steamHome;
-    };
-  };
 
   # Containers
   virtualisation.podman = {
