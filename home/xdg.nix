@@ -19,9 +19,7 @@ let
     PYTHON_HISTORY = "${stateHome}/python_history";
     PULSE_COOKIE = "${configHome}/pulse/cookie";
     ANDROID_USER_HOME = "${dataHome}/android";
-    # Java prints "Picked up _JAVA_OPTIONS" on every run while this is set
     _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${configHome}/java";
-    # VSCodium keeps settings and extensions here instead of ~/.vscode-oss
     VSCODE_PORTABLE = "${dataHome}/vscodium";
     VSCODE_CLI_DATA_DIR = "${dataHome}/vscodium/cli";
   };
