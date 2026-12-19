@@ -12,6 +12,7 @@ in
   imports = [
     ./hardware-configuration.nix
     ./shutdown.nix
+    ./flatpak.nix
   ];
 
   # Boot
