@@ -13,6 +13,7 @@
       "io.missioncenter.MissionCenter"
       "io.github.CyberTimon.RapidRAW"
       "com.spotify.Client"
+      "io.github.kolunmi.Bazaar"
 
       # Development
       "dev.zed.Zed"
