@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 let
   inherit (config.home) homeDirectory;
   inherit (config.xdg)
@@ -20,8 +20,6 @@ let
     PULSE_COOKIE = "${configHome}/pulse/cookie";
     ANDROID_USER_HOME = "${dataHome}/android";
     _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${configHome}/java";
-    VSCODE_PORTABLE = "${dataHome}/vscodium";
-    VSCODE_CLI_DATA_DIR = "${dataHome}/vscodium/cli";
   };
 in
 {
@@ -65,10 +63,5 @@ in
   # Directories that are expected to exist but no program creates
   systemd.user.tmpfiles.rules = [
     "d ${stateHome}/bash - - - -" # programs.bash.historyFile above
-    "d ${dataHome}/steam-home 0700 - - -" # steamHome in host/configuration.nix
   ];
-
-  # Proton-GE from nixpkgs, visible to Steam and to launchers that scan compatibilitytools.d
-  xdg.dataFile."Steam/compatibilitytools.d/${pkgs.proton-ge-bin.version}".source =
-    pkgs.proton-ge-bin.steamcompattool;
 }
