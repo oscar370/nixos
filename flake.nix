@@ -8,12 +8,15 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
   outputs =
     {
       nixpkgs,
       home-manager,
+      nix-flatpak,
       ...
     }:
     let
@@ -29,7 +32,8 @@
         modules = [
           ./host/configuration.nix
           ./desktop/gnome
-          ./eac # Easy Anti-Cheat Linux v2; see eac/README.md before enabling
+          # ./eac # Easy Anti-Cheat Linux v2; see eac/README.md before enabling
+          nix-flatpak.nixosModules.nix-flatpak
 
           home-manager.nixosModules.home-manager
           {
