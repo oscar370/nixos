@@ -20,6 +20,7 @@ let
     PULSE_COOKIE = "${configHome}/pulse/cookie";
     ANDROID_USER_HOME = "${dataHome}/android";
     _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${configHome}/java";
+    DEVFRAME_INSTANCES_DIR = "${stateHome}/devframe/instances";
   };
 in
 {
