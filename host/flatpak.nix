@@ -61,7 +61,15 @@
       };
 
       "dev.zed.Zed" = {
-        Environment.ZED_FLATPAK_NO_ESCAPE = "1";
+        Environment = {
+          ZED_FLATPAK_NO_ESCAPE = "1";
+
+          # WORKAROUND(https://github.com/zed-industries/gpui/issues/169):
+          # Zed subtracts the CSD inset from the restored width on every
+          # restart. Server-side decorations avoid the bug, but GNOME Wayland
+          # doesn't support them, so force XWayland (via "!wayland" below).
+          ZED_WINDOW_DECORATIONS = "server";
+        };
 
         Context = {
           filesystems = [
@@ -71,7 +79,13 @@
             "xdg-config/gh"
             "~/.ssh:ro"
           ];
-          sockets = [ "ssh-auth" ];
+
+          # "!wayland" forces XWayland; GNOME Wayland doesn't support
+          # server-side decorations (see ZED_WINDOW_DECORATIONS above).
+          sockets = [
+            "ssh-auth"
+            "!wayland"
+          ];
         };
 
         "Session Bus Policy" = {
