@@ -46,6 +46,18 @@
     zed-editor = {
       enable = true;
 
+      # Workaround zed-industries/gpui#169: con CSD el ancho se reduce 20px en cada reinicio.
+      package = pkgs.symlinkJoin {
+        inherit (pkgs.zed-editor) pname version meta passthru;
+        paths = [ pkgs.zed-editor ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/zeditor \
+            --set ZED_WINDOW_DECORATIONS server \
+            --set WAYLAND_DISPLAY ""
+        '';
+      };
+
       extensions = [
         "vscode-dark-modern"
         "material-icon-theme"
