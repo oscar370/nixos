@@ -46,7 +46,10 @@
     zed-editor = {
       enable = true;
 
-      # Workaround zed-industries/gpui#169: con CSD el ancho se reduce 20px en cada reinicio.
+      # WORKAROUND(https://github.com/zed-industries/gpui/issues/169): with
+      # client-side decorations the restored window width shrinks by 20px on
+      # every restart. Force server-side decorations via XWayland; remove once
+      # the issue is fixed
       package = pkgs.symlinkJoin {
         inherit (pkgs.zed-editor) pname version meta passthru;
         paths = [ pkgs.zed-editor ];
