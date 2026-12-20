@@ -11,6 +11,13 @@
     nixfmt
     devenv
     xdg-ninja
+
+    firefox
+    mission-center
+    obsidian
+    rapidraw
+    spotifast
+    zed-editor
   ];
 
   programs = {
