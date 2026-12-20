@@ -84,7 +84,13 @@
           # server-side decorations (see ZED_WINDOW_DECORATIONS above).
           sockets = [
             "ssh-auth"
+            "x11"
             "!wayland"
+          ];
+
+          # See ZED_WINDOW_DECORATIONS above
+          shared = [
+            "ipc"
           ];
         };
 
