@@ -8,8 +8,6 @@
     ./pi.nix
   ];
 
-  # Programs without settings; once one needs configuration, move it to its
-  # own module along with its dependencies
   home.packages = with pkgs; [
     xdg-ninja
 
