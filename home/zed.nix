@@ -57,6 +57,7 @@ in
       "csharp"
       "blueprint"
       "meson"
+      "git-firefly"
     ];
 
     userSettings = {
