@@ -39,7 +39,7 @@
               useUserPackages = true;
               backupFileExtension = "backup";
               overwriteBackup = true;
-              users.${username}.imports = [ ./home/home.nix ];
+              users.${username}.imports = [ ./home ];
             };
           }
         ];
