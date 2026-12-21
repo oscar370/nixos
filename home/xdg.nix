@@ -21,7 +21,6 @@ let
     ANDROID_USER_HOME = "${dataHome}/android";
     _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${configHome}/java";
     DEVFRAME_INSTANCES_DIR = "${stateHome}/devframe/instances";
-    PI_CODING_AGENT_DIR = "${configHome}/pi/agent";
   };
 in
 {
@@ -52,6 +51,7 @@ in
 
   programs = {
     bash = {
+      # Home Manager creates its directory from ~/.bashrc
       historyFile = "${stateHome}/bash/history";
       # adb ignores ANDROID_USER_HOME for its keys
       shellAliases.adb = ''HOME="${dataHome}/android" adb'';
@@ -61,9 +61,4 @@ in
     # sharing the real one; `distrobox create --home` still overrides it
     distrobox.settings.container_home_prefix = "${dataHome}/distrobox/homes";
   };
-
-  # Directories that are expected to exist but no program creates
-  systemd.user.tmpfiles.rules = [
-    "d ${stateHome}/bash - - - -" # programs.bash.historyFile above
-  ];
 }
