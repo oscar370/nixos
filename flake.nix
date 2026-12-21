@@ -21,7 +21,9 @@
       hostName = "nixos";
     in
     {
-      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+      formatter = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (
+        system: nixpkgs.legacyPackages.${system}.nixfmt-tree
+      );
 
       nixosConfigurations.${hostName} = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit username hostName; };
@@ -36,6 +38,7 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "backup";
+              overwriteBackup = true;
               users.${username}.imports = [ ./home/home.nix ];
             };
           }
