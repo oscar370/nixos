@@ -10,6 +10,14 @@
       '';
     };
 
+    direnv = {
+      enable = true;
+      enableBashIntegration = false;
+      stdlib = ''
+        eval "$(${lib.getExe pkgs.devenv} direnvrc)"
+      '';
+    };
+
     distrobox.enable = true;
   };
 }
