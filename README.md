@@ -76,6 +76,7 @@ The system stays minimal: anything that doesn't need root goes into Home Manager
 | NixOS (`host/`, `desktop/<name>/`)       | Anything that needs root, udev, systemd or the session | Kernel, GNOME, audio, LACT, Podman        |
 | Home Manager (`home/`)                   | User apps, CLI and development tools, dotfiles         | Firefox, Obsidian, Zed, nixd, devenv, git |
 | Home Manager (`desktop/<name>/home.nix`) | Desktop-specific user settings                         | Extensions, theme, cursor, icons          |
+| devenv (each project)                    | Toolchains and language servers of a project           | Node, rust-analyzer, vtsls, roslyn        |
 
 ### Entry point
 
@@ -92,7 +93,7 @@ The system stays minimal: anything that doesn't need root goes into Home Manager
 - `default.nix`: entry point; imports the other modules and holds the packages that need no settings, Syncthing and `stateVersion`.
 - `shell.nix`: bash with the devenv hook, and distrobox.
 - `git.nix`: git identity and GitHub CLI as credential helper.
-- `zed.nix`: Zed editor, its settings and the language servers it uses.
+- `zed.nix`: Zed editor and its settings. Only the Nix and Bash language servers are global; the rest come from each project's devenv, and Zed looks them up in the project's `PATH` instead of downloading them.
 - `pi.nix`: pi coding agent.
 - `xdg.nix`: user directories and variables that keep `$HOME` clean (suggested by `xdg-ninja`), including a separate home for each distrobox container.
 
