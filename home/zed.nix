@@ -72,6 +72,24 @@ in
       disable_ai = true;
       format_on_save = "on";
 
+      # Use Nix's Node instead of downloading one
+      # (https://github.com/zed-industries/zed/issues/12589). The warning shows
+      # up once Zed supports experimental.permissions; then uncomment it below
+      # and remove the warnIf
+      node =
+        lib.warnIf (lib.versionAtLeast pkgs.zed-editor.version "1.33.0")
+          "Zed ${pkgs.zed-editor.version} supports experimental.permissions; uncomment it in home/zed.nix"
+          {
+            path = lib.getExe pkgs.nodejs;
+            npm_path = lib.getExe' pkgs.nodejs "npm";
+          };
+
+      # Ask before Zed manages npm or runs npm commands
+      # experimental.permissions = {
+      #   management = "ask";
+      #   default = "prompt";
+      # };
+
       lsp =
         lib.genAttrs [
           "bash-language-server"
