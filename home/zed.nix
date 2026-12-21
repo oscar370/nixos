@@ -19,11 +19,29 @@ let
         --set WAYLAND_DISPLAY ""
     '';
   };
+
+  # Language servers are not installed here: each project's devenv provides
+  # them and Zed finds them in the project's PATH instead of downloading its
+  # own copy (which, if native, wouldn't even run on NixOS)
+  pathLookup = {
+    binary.path_lookup = true;
+  };
+
+  # For servers that ignore path_lookup and always download, give the binary
+  # explicitly; a bare name is still resolved in the project's PATH
+  binary = path: arguments: {
+    binary = { inherit path arguments; };
+  };
 in
 {
+  # Global: used outside devenv projects (this repo, loose scripts)
   home.packages = with pkgs; [
     nixd
     nixfmt
+
+    bash-language-server
+    shellcheck
+    shfmt
   ];
 
   programs.zed-editor = {
@@ -34,6 +52,11 @@ in
       "vscode-dark-modern"
       "material-icon-theme"
       "nix"
+      "html"
+      "svelte"
+      "csharp"
+      "blueprint"
+      "meson"
     ];
 
     userSettings = {
@@ -49,23 +72,48 @@ in
       disable_ai = true;
       format_on_save = "on";
 
-      lsp = {
-        nixd = {
-          binary.path_lookup = true;
-          initialization_options.formatting.command = [ "nixfmt" ];
-        };
+      lsp =
+        lib.genAttrs [
+          "bash-language-server"
+          "vtsls" # TS/JS, React and GJS
+          "tailwindcss-language-server"
+          "vscode-html-language-server"
+          "vscode-css-language-server"
+          "json-language-server"
+          "rust-analyzer"
+          "basedpyright"
+          "ruff"
+          "mesonlsp"
+        ] (_: pathLookup)
+        // {
+          nixd = pathLookup // {
+            initialization_options.formatting.command = [ "nixfmt" ];
+          };
 
-        blueprint.binary = {
-          path_lookup = true;
-          arguments = [ "lsp" ];
+          blueprint = lib.recursiveUpdate pathLookup {
+            binary.arguments = [ "lsp" ];
+          };
+
+          eslint = binary "vscode-eslint-language-server" [ "--stdio" ];
+          svelte-language-server = binary "svelteserver" [ "--stdio" ];
+          roslyn = binary "roslyn-language-server" [
+            "--stdio"
+            "--autoLoadProjects"
+          ];
         };
-      };
 
       languages = {
         Nix = {
           language_servers = [ "nixd" ];
           formatter = "language_server";
         };
+
+        # Only Roslyn; the extension would download the other C# servers
+        CSharp.language_servers = [
+          "roslyn"
+          "!omnisharp"
+          "!csharp-ls"
+        ];
       }
       // lib.genAttrs [ "TypeScript" "Svelte" ] (_: {
         code_actions_on_format."source.organizeImports" = true;
