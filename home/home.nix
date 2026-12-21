@@ -51,7 +51,12 @@
       # every restart. Force server-side decorations via XWayland; remove once
       # the issue is fixed
       package = pkgs.symlinkJoin {
-        inherit (pkgs.zed-editor) pname version meta passthru;
+        inherit (pkgs.zed-editor)
+          pname
+          version
+          meta
+          passthru
+          ;
         paths = [ pkgs.zed-editor ];
         nativeBuildInputs = [ pkgs.makeWrapper ];
         postBuild = ''
