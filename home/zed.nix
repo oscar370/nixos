@@ -21,7 +21,6 @@ let
   };
 in
 {
-  # Found through PATH by the LSP settings below (binary.path_lookup)
   home.packages = with pkgs; [
     nixd
     nixfmt
