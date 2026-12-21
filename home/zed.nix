@@ -1,4 +1,25 @@
 { lib, pkgs, ... }:
+let
+  # WORKAROUND(https://github.com/zed-industries/gpui/issues/169): with
+  # client-side decorations the restored window width shrinks by 20px on
+  # every restart. Force server-side decorations via XWayland; remove once
+  # the issue is fixed (and use the default package)
+  zed-editor = pkgs.symlinkJoin {
+    inherit (pkgs.zed-editor)
+      pname
+      version
+      meta
+      passthru
+      ;
+    paths = [ pkgs.zed-editor ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/zeditor \
+        --set ZED_WINDOW_DECORATIONS server \
+        --set WAYLAND_DISPLAY ""
+    '';
+  };
+in
 {
   # Found through PATH by the LSP settings below (binary.path_lookup)
   home.packages = with pkgs; [
@@ -8,26 +29,7 @@
 
   programs.zed-editor = {
     enable = true;
-
-    # WORKAROUND(https://github.com/zed-industries/gpui/issues/169): with
-    # client-side decorations the restored window width shrinks by 20px on
-    # every restart. Force server-side decorations via XWayland; remove once
-    # the issue is fixed
-    package = pkgs.symlinkJoin {
-      inherit (pkgs.zed-editor)
-        pname
-        version
-        meta
-        passthru
-        ;
-      paths = [ pkgs.zed-editor ];
-      nativeBuildInputs = [ pkgs.makeWrapper ];
-      postBuild = ''
-        wrapProgram $out/bin/zeditor \
-          --set ZED_WINDOW_DECORATIONS server \
-          --set WAYLAND_DISPLAY ""
-      '';
-    };
+    package = zed-editor;
 
     extensions = [
       "vscode-dark-modern"
