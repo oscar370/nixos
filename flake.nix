@@ -31,7 +31,6 @@
         modules = [
           ./host/configuration.nix
           ./desktop/gnome
-          # ./eac # Easy Anti-Cheat Linux v2; see eac/README.md before enabling
           home-manager.nixosModules.home-manager
           {
             home-manager = {
