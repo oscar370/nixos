@@ -105,6 +105,11 @@ in
   services.lact.enable = true;
   hardware.amdgpu.overdrive.enable = true; # Required by LACT
 
+  # Gaming
+  programs.steam = {
+    enable = true;
+  };
+
   # Peripherals
   hardware.bluetooth.enable = true;
   programs.gphoto2.enable = true;
