@@ -55,6 +55,7 @@ in
 
       ui_font_size = 16;
       buffer_font_size = 15;
+      soft_wrap = "editor_width";
       icon_theme = "Material Icon Theme";
       theme = {
         mode = "dark";
