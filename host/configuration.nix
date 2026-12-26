@@ -12,6 +12,7 @@ in
   imports = [
     ./hardware-configuration.nix
     ./shutdown.nix
+    ./steam.nix
   ];
 
   # Boot
@@ -104,11 +105,6 @@ in
   # GPU
   services.lact.enable = true;
   hardware.amdgpu.overdrive.enable = true; # Required by LACT
-
-  # Gaming
-  programs.steam = {
-    enable = true;
-  };
 
   # Peripherals
   hardware.bluetooth.enable = true;
