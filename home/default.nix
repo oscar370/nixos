@@ -5,7 +5,6 @@
     ./shell.nix
     ./git.nix
     ./zed.nix
-    ./pi.nix
   ];
 
   home.packages = with pkgs; [
