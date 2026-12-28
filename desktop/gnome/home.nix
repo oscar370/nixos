@@ -47,7 +47,6 @@ in
     extensions = with pkgs.gnomeExtensions; [
       { package = appindicator; }
       { package = paperwm; }
-      { package = clipboard-history; }
     ];
   };
 
