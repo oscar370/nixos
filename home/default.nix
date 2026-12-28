@@ -15,6 +15,7 @@
     obsidian
     rapidraw
     spotifast
+    heroic
   ];
 
   services.syncthing.enable = true;
