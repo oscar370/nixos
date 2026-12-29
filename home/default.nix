@@ -18,7 +18,10 @@
     heroic
   ];
 
-  services.syncthing.enable = true;
+  services = {
+    syncthing.enable = true;
+    easyeffects.enable = true;
+  };
 
   home.stateVersion = "26.05";
 }
