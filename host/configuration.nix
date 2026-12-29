@@ -30,6 +30,8 @@ in
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
+
+    kernelParams = [ "video=HDMI-A-1:1920x1080@72" ];
   };
 
   zramSwap.enable = true;
