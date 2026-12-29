@@ -29,6 +29,8 @@ let
       );
 in
 {
+  imports = [ ./display.nix ];
+
   home.packages = with pkgs; [
     morewaita-icon-theme
     gnome-tweaks
