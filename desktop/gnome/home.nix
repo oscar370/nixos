@@ -29,16 +29,18 @@ let
       );
 in
 {
-  home.packages = with pkgs; [
-    morewaita-icon-theme
-    gnome-tweaks
-    file-roller
-    unrar
-  ];
+  home = {
+    packages = with pkgs; [
+      morewaita-icon-theme
+      gnome-tweaks
+      file-roller
+      unrar
+    ];
 
-  home.pointerCursor = cursor // {
-    enable = true;
-    dotIcons.enable = false;
+    pointerCursor = cursor // {
+      enable = true;
+      dotIcons.enable = false;
+    };
   };
 
   # Installs and enables the extensions
