@@ -30,7 +30,7 @@
 
         modules = [
           ./host/configuration.nix
-          ./desktop/gnome
+          ./desktop/niri
           home-manager.nixosModules.home-manager
           {
             home-manager = {
