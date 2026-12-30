@@ -33,16 +33,18 @@ in
     package = zed-editor;
 
     extensions = [
-      "vscode-dark-modern"
-      "material-icon-theme"
-      "nix"
-      "html"
-      "emmet"
-      "svelte"
-      "csharp"
+      "astro"
       "blueprint"
-      "meson"
+      "csharp"
+      "emmet"
       "git-firefly"
+      "html"
+      "material-icon-theme"
+      "meson"
+      "nix"
+      "svelte"
+      "toml"
+      "vscode-dark-modern"
     ];
 
     userSettings = {
