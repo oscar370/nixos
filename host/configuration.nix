@@ -12,7 +12,6 @@ in
   imports = [
     ./hardware-configuration.nix
     ./shutdown.nix
-    ./steam.nix
   ];
 
   # Boot
