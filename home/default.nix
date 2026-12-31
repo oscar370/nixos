@@ -5,6 +5,7 @@
     ./shell.nix
     ./git.nix
     ./zed.nix
+    ./gamepad-launcher.nix
   ];
 
   home.packages = with pkgs; [
