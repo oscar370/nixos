@@ -103,7 +103,10 @@ in
         source = "wallpaper";
       };
 
-      osd.kinds.lock_keys = false;
+      osd.kinds = {
+        lock_keys = false;
+        media = false;
+      };
 
       bar.default = {
         margin_ends = 0;
